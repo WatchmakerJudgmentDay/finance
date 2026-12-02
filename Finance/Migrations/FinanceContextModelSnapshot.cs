@@ -49,7 +49,7 @@ namespace Finance.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Books");
+                    b.ToTable("Expenses");
                 });
 #pragma warning restore 612, 618
         }

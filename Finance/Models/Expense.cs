@@ -15,6 +15,7 @@ namespace Finance.Models
         [Required(ErrorMessage = "Зазначте суму витрати")]
         [Range(0,10000000,ErrorMessage ="Зазначте суму витрати в діапазоні від 0 до 10000000")]
         public decimal Amount { get; set; }
+        [DisplayFormat(DataFormatString = "{0:dd.MM.YYYY THH:mm}",ApplyFormatInEditMode=true)]
         public DateTime Time { get; set; }
         public PaymentType Payment {  get; set; }
         public ExpenseType Category { get; set; }

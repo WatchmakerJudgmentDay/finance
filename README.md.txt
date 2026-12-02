@@ -9,7 +9,7 @@
 Категорія (продукти, розваги …)
 Тип транзакції (витрати, надходження)
 
-``` mermaid
+```mermaid
 classDiagram
     class Expense {
         +int Id

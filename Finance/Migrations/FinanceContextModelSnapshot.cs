@@ -49,6 +49,9 @@ namespace Finance.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Title", "Time")
+                        .IsUnique();
+
                     b.ToTable("Expenses");
                 });
 #pragma warning restore 612, 618

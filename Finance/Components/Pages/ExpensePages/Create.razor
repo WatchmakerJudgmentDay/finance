@@ -1,5 +1,6 @@
 @page "/expenses/create"
 @using Microsoft.EntityFrameworkCore
+@using Microsoft.Data.Sqlite
 @using Finance.Models
 @inject IDbContextFactory<Finance.Data.FinanceContext> DbFactory
 @inject NavigationManager NavigationManager
@@ -15,6 +16,10 @@
         <EditForm method="post" Model="Expense" OnValidSubmit="AddExpense" FormName="create" Enhance>
             <DataAnnotationsValidator />
             <ValidationSummary class="text-danger" role="alert"/>
+            @if (error is not null)
+                {
+                     <div class="alert alert-danger">@error</div>
+                }
             <div class="mb-3">
                 <span class="text-danger">*</span>
                 <label for="title" class="form-label">Title:</label> 
@@ -61,18 +66,33 @@
     <a href="/expenses">Back to List</a>
 </div>
 
-@code {
+    @code {
     [SupplyParameterFromForm]
     private Expense Expense { get; set; } = default!;
-
+    private string? error;
     protected override void OnInitialized() => Expense ??= new();
+
 
     // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
     private async Task AddExpense()
     {
-        using var context = DbFactory.CreateDbContext();
-        context.Expenses.Add(Expense);
-        await context.SaveChangesAsync();
-        NavigationManager.NavigateTo("/expenses");
+        try
+        {
+            @if (Expense.Time is DateTime read && read > DateTime.Now)
+            {
+                error = "Дата операції не може бути записана до її проведення";
+                return;
+            }
+            using var context = DbFactory.CreateDbContext();
+            context.Expenses.Add(Expense);
+            await context.SaveChangesAsync();
+            NavigationManager.NavigateTo("/expenses");
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqliteException { SqliteExtendedErrorCode: 2067 })
+        {
+            error = "Фінансова операція вже записана";
+            return;
+        }
+
     }
 }

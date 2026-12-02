@@ -2,5 +2,5 @@
 
 namespace Finance.Models
 {
-        public enum ExpenseType {Food, Cafe, Entertainment, Subscription, Charity, Items, Other}
+        public enum ExpenseType { Other, Food, Cafe, Entertainment, Subscription, Charity, Items}
 }

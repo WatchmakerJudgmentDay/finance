@@ -1,5 +1,6 @@
 @page "/expenses/edit"
 @using Microsoft.EntityFrameworkCore
+@using Microsoft.Data.Sqlite
 @using Finance.Models
 @inject IDbContextFactory<Finance.Data.FinanceContext> DbFactory
 @inject NavigationManager NavigationManager
@@ -75,7 +76,7 @@ else
 
     [SupplyParameterFromForm]
     private Expense? Expense { get; set; }
-
+     private string? error;
     protected override async Task OnInitializedAsync()
     {
         using var context = DbFactory.CreateDbContext();
@@ -95,7 +96,20 @@ else
         context.Attach(Expense!).State = EntityState.Modified;
 
         try
+        { try
         {
+            @if (Expense.Time is DateTime read && read > DateTime.Now)
+            {
+                error = "Дата операції не може бути записана до її проведення";
+                return;
+            }
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqliteException { SqliteExtendedErrorCode: 2067 })
+        {
+            error = "Фінансова операція вже записана";
+            return;
+        }
             await context.SaveChangesAsync();
         }
         catch (DbUpdateConcurrencyException)

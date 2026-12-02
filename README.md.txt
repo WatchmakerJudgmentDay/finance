@@ -9,6 +9,7 @@
 Категорія (продукти, розваги …)
 Тип транзакції (витрати, надходження)
 
+``` mermaid
 classDiagram
     class Expense {
         +int Id
@@ -32,3 +33,4 @@ classDiagram
         +string Name
     }
    PaymentType "1" --> "*" Expense
+```

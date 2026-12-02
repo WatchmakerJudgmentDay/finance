@@ -1,12 +1,26 @@
-﻿<div class="card mb-2">
+﻿@using Finance.Models
+<div class="card mb-2">
     <div class="card-body">
-        <h5 class="card-title">@Expense.Title</h5>
-        <p class="card-text">Витрати: @Expense.Amount</p>
-        <span class="badge bg-success">"Cash"</span>
+        <h4 class="card-caption">@Caption</h4>
+        @if (ShowDetails)
+        {
+            <h5 class="card-title">@Expense.Title</h5>
+            <p class="card-text">Витрати: @Expense.Amount</p>
+            @if (Expense.Transaction == Transaction.Income)
+            {
+                <span class="badge bg-success">Income</span>
+            }
+            else
+            {
+                <span class="badge bg-danger">Expense</span>
+            }
+        }
     </div>
 </div>
 
 @code {
     [Parameter, EditorRequired]
     public Expense Expense { get; set; } = default!;
+    [Parameter] public string? Caption { get; set; }
+    [Parameter] public bool ShowDetails { get; set; } = true;
 }

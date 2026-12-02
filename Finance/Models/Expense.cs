@@ -18,6 +18,7 @@ namespace Finance.Models
         public DateTime Time { get; set; }
         public PaymentType Payment {  get; set; }
         public ExpenseType Category { get; set; }
+        public Transaction Transaction { get; set; }
 
     }
 }

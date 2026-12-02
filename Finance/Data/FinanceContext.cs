@@ -1,0 +1,16 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Finance.Models;
+namespace Finance.Data
+{
+    public class FinanceContext : DbContext
+    {
+        public FinanceContext(DbContextOptions<FinanceContext> options)
+       : base(options) { }
+        public DbSet<Expense> Books => Set<Expense>();
+        protected override void OnModelCreating(ModelBuilder b)
+        {
+            b.Entity<Expense>().Property(x => x.Amount).HasConversion<double>();
+        }
+
+    }
+}

@@ -8,7 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-builder.Services.AddDbContextFactory<CashContext>(o => o.UseSqlite("Data Source=fanance.db"));
+builder.Services.AddDbContextFactory<FinanceContext>(o => o.UseSqlite("Data Source=fanance.db"));
 builder.Services.AddQuickGridEntityFrameworkAdapter();
 
 //builder.Services.AddDatabaseDeveloperPageExceptionFilter();

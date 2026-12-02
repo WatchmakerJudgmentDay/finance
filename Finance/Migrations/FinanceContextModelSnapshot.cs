@@ -26,14 +26,14 @@ namespace Finance.Migrations
                     b.Property<double>("Amount")
                         .HasColumnType("REAL");
 
-                    b.Property<int>("Category")
+                    b.Property<int>("CategoryId")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Comments")
                         .HasMaxLength(150)
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("Payment")
+                    b.Property<int>("PaymentId")
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("Time")
@@ -49,10 +49,63 @@ namespace Finance.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Title", "Time")
+                    b.HasIndex("CategoryId");
+
+                    b.HasIndex("PaymentId");
+
+                    b.HasIndex("Title", "Time", "Amount")
                         .IsUnique();
 
                     b.ToTable("Expenses");
+                });
+
+            modelBuilder.Entity("Finance.Models.PaymentType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Payments");
+                });
+
+            modelBuilder.Entity("Finance.Models.TransactionCategory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Categories");
+                });
+
+            modelBuilder.Entity("Finance.Models.Expense", b =>
+                {
+                    b.HasOne("Finance.Models.TransactionCategory", "TransCategory")
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Finance.Models.PaymentType", "Payment")
+                        .WithMany()
+                        .HasForeignKey("PaymentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Payment");
+
+                    b.Navigation("TransCategory");
                 });
 #pragma warning restore 612, 618
         }

@@ -18,10 +18,11 @@ namespace Finance.Models
         [DisplayFormat(DataFormatString = "{0:dd.MM.YYYY THH:mm}",ApplyFormatInEditMode=true)]
         [Required(ErrorMessage = "Зазначте дату операції")]
         public DateTime Time { get; set; }
-        [Required(ErrorMessage = "Зазначте чим здійснено оплату")]
-        public PaymentType Payment {  get; set; }
-        public ExpenseType Category { get; set; }
-        [Required(ErrorMessage = "Зазначте тип здійсненої операції (витрата/дохід)")]
+        public int PaymentId { get; set; } 
+        public PaymentType? Payment {  get; set; }
+        public int CategoryId { get; set; }
+        public TransactionCategory? TransCategory { get; set; }
+        [Required(ErrorMessage = "Зазначте тип здійсненої операції (витрати/надходження)")]
         public Transaction Transaction { get; set; }
 
     }

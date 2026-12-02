@@ -1,4 +1,4 @@
 ﻿namespace Finance.Models
 {
-   public enum Transaction {Expense, Income}
+   public enum Transaction {Витрати, Надходження}
 }

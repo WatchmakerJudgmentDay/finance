@@ -1,10 +1,34 @@
 Облік особистих витрат: операції, категорії, рахунки; підсумки за категоріями й місяцями
 
 У проекті будуть у витратах будуть наступні властивості:
-Title - назва витрати
-Comments - коментарі до витрати
-Amount - кількість витрачених коштів
-Time - час витрати
-Payment - чим було сплачено
-Category - категорія витрати
-Transaction - тип транзакції(витрата, дохід)
+Назва
+Коментар
+Сума
+Дата і час
+Тип оплати (готівка, банк, кредит ...)
+Категорія (продукти, розваги …)
+Тип транзакції (витрати, надходження)
+
+classDiagram
+    class Expense {
+        +int Id
+        +string Title
+        +int CategoryId
+    }
+    class TransactionCategory {
+        +int Id
+        +string Name
+    }
+   TransactionCategory "1" --> "*" Expense
+
+classDiagram
+    class Expense {
+        +int Id
+        +string Title
+        +int PaymentId
+    }
+    class PaymentType {
+        +int Id
+        +string Name
+    }
+   PaymentType "1" --> "*" Expense

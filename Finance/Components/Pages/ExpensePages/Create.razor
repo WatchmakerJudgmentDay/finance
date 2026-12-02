@@ -2,6 +2,7 @@
 @using Microsoft.EntityFrameworkCore
 @using Microsoft.Data.Sqlite
 @using Finance.Models
+@using Finance.Data
 @inject IDbContextFactory<Finance.Data.FinanceContext> DbFactory
 @inject NavigationManager NavigationManager
 
@@ -22,38 +23,38 @@
                 }
             <div class="mb-3">
                 <span class="text-danger">*</span>
-                <label for="title" class="form-label">Title:</label> 
+                <label for="title" class="form-label">Назва:</label> 
                 <InputText id="title" @bind-Value="Expense.Title" class="form-control" aria-required="true"/> 
                 <ValidationMessage For="() => Expense.Title" class="text-danger" /> 
             </div>        
             <div class="mb-3">
-                <label for="comments" class="form-label">Comments:</label> 
+                <label for="comments" class="form-label">Коментар:</label> 
                 <InputText id="comments" @bind-Value="Expense.Comments" class="form-control" /> 
                 <ValidationMessage For="() => Expense.Comments" class="text-danger" /> 
             </div>        
             <div class="mb-3">
                 <span class="text-danger">*</span>
-                <label for="amount" class="form-label">Amount:</label> 
+                <label for="amount" class="form-label">Сума:</label> 
                 <InputNumber id="amount" @bind-Value="Expense.Amount" class="form-control" aria-required="true"/> 
                 <ValidationMessage For="() => Expense.Amount" class="text-danger" /> 
             </div>        
             <div class="mb-3">
-                <label for="time" class="form-label">Time:</label> 
+                <label for="time" class="form-label">Дата і час:</label> 
                 <InputDate id="time" Type="InputDateType.DateTimeLocal" @bind-Value="Expense.Time" class="form-control" /> 
                 <ValidationMessage For="() => Expense.Time" class="text-danger" /> 
             </div>        
-            <div class="mb-3">
-                <label for="payment" class="form-label">Payment:</label> 
-                <InputSelect id="payment" @bind-Value="Expense.Payment" class="form-control">@foreach (var payment in @Enum.GetValues<PaymentType>()){<option value="@payment">@payment</option>}</InputSelect> 
+             <div class="mb-3">
+                <label for="payment" class="form-label">Тип оплати:</label> 
+                <InputSelect id="payment" @bind-Value="Expense.PaymentId" class="form-control">@foreach (var payment in payments){<option value="@payment.Id">@payment.Name</option>}</InputSelect> 
                 <ValidationMessage For="() => Expense.Payment" class="text-danger" /> 
             </div>        
             <div class="mb-3">
-                <label for="category" class="form-label">Category:</label> 
-                <InputSelect id="category" @bind-Value="Expense.Category" class="form-control">@foreach (var category in @Enum.GetValues<ExpenseType>()){<option value="@category">@category</option>}</InputSelect> 
-                <ValidationMessage For="() => Expense.Category" class="text-danger" /> 
+                <label for="category" class="form-label">Категорія:</label> 
+                <InputSelect id="category" @bind-Value="Expense.CategoryId" class="form-control">@foreach (var category in categories){<option value="@category.Id">@category.Name</option>}</InputSelect> 
+                <ValidationMessage For="() => Expense.TransCategory" class="text-danger" /> 
             </div>        
             <div class="mb-3">
-                <label for="transaction" class="form-label">Transaction:</label> 
+                <label for="transaction" class="form-label">Тип транзакції:</label> 
                 <InputSelect id="transaction" @bind-Value="Expense.Transaction" class="form-control" >@foreach (var trans in @Enum.GetValues<Transaction>()){<option value="@trans">@trans</option>}</InputSelect> 
                 <ValidationMessage For="() => Expense.Transaction" class="text-danger" /> 
             </div>        
@@ -71,7 +72,14 @@
     private Expense Expense { get; set; } = default!;
     private string? error;
     protected override void OnInitialized() => Expense ??= new();
-
+    private List<TransactionCategory> categories = new();
+    private List<PaymentType> payments = new();
+    protected override async Task OnInitializedAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        categories = await db.Categories.OrderBy(a => a.Name).ToListAsync();
+        payments = await db.Payments.OrderBy(s => s.Name).ToListAsync();
+    }
 
     // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
     private async Task AddExpense()

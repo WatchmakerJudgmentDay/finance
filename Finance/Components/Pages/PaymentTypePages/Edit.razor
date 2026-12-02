@@ -1,0 +1,90 @@
+@page "/paymenttypes/edit"
+@using Microsoft.EntityFrameworkCore
+@using Finance.Models
+@inject IDbContextFactory<Finance.Data.FinanceContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Edit</PageTitle>
+
+<h1>Edit</h1>
+
+<h2>PaymentType</h2>
+<hr />
+@if (PaymentType is null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-4">
+            <EditForm method="post" Model="PaymentType" OnValidSubmit="UpdatePaymentType" FormName="edit" Enhance>
+                <DataAnnotationsValidator />
+                <ValidationSummary role="alert"/>
+                <input type="hidden" name="PaymentType.Id" value="@PaymentType.Id" />
+                <div class="mb-3">
+                <span class="text-danger">*</span>
+                    <label for="name" class="form-label">Name:</label>
+                    <InputText id="name" @bind-Value="PaymentType.Name" class="form-control" aria-required="true"/>
+                    <ValidationMessage For="() => PaymentType.Name" class="text-danger" />
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </EditForm>
+        </div>
+    </div>
+}
+
+<div>
+    <a href="/paymenttypes">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromQuery]
+    private int Id { get; set; }
+
+    [SupplyParameterFromForm]
+    private PaymentType? PaymentType { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        PaymentType ??= await context.Payments.FirstOrDefaultAsync(m => m.Id == Id);
+
+        if (PaymentType is null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+
+    // To protect from overposting attacks, enable the specific properties you want to bind to.
+    // For more information, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task UpdatePaymentType()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Attach(PaymentType!).State = EntityState.Modified;
+
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            if (!PaymentTypeExists(PaymentType!.Id))
+            {
+                NavigationManager.NotFound();
+            }
+            else
+            {
+                throw;
+            }
+        }
+
+        NavigationManager.NavigateTo("/paymenttypes");
+    }
+
+    private bool PaymentTypeExists(int id)
+    {
+        using var context = DbFactory.CreateDbContext();
+        return context.Payments.Any(e => e.Id == id);
+    }
+}

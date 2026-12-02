@@ -1,0 +1,36 @@
+@page "/paymenttypes"
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using Finance.Models
+@using Finance.Data
+@implements IAsyncDisposable
+@inject IDbContextFactory<Finance.Data.FinanceContext> DbFactory
+
+<PageTitle>Index</PageTitle>
+
+<h1>Index</h1>
+
+<p>
+    <a href="paymenttypes/create">Create New</a>
+</p>
+
+<QuickGrid Class="table" Items="context.Payments">
+    <PropertyColumn Property="paymenttype => paymenttype.Name" />
+
+    <TemplateColumn Context="paymenttype">
+        <a href="@($"paymenttypes/edit?id={paymenttype.Id}")">Edit</a> |
+        <a href="@($"paymenttypes/details?id={paymenttype.Id}")">Details</a> |
+        <a href="@($"paymenttypes/delete?id={paymenttype.Id}")">Delete</a>
+    </TemplateColumn>
+</QuickGrid>
+
+@code {
+    private FinanceContext context = default!;
+
+    protected override void OnInitialized()
+    {
+        context = DbFactory.CreateDbContext();
+    }
+
+    public async ValueTask DisposeAsync() => await context.DisposeAsync();
+}

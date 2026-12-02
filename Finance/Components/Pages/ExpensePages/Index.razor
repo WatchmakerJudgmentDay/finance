@@ -6,27 +6,27 @@
 @implements IAsyncDisposable
 @inject IDbContextFactory<Finance.Data.FinanceContext> DbFactory
 
-<PageTitle>Усі операції</PageTitle>
+<PageTitle>Фінансові транзакції</PageTitle>
 
 <h1>Index</h1>
 
 <p>
-    <a href="expenses/create">Create New</a>
+    <a href="expenses/create">Створити запис</a>
 </p>
 
-<QuickGrid Class="table" Items="context.Expenses.OrderBy(b => b.Id).Skip((CurrentPage - 1) * PageSize).Take(PageSize)">
-    <PropertyColumn Property="expense => expense.Title" />
-    <PropertyColumn Property="expense => expense.Comments" />
-    <PropertyColumn Property="expense => expense.Amount" />
-    <PropertyColumn Property="expense => expense.Time" />
-    <PropertyColumn Property="expense => expense.Payment" />
-    <PropertyColumn Property="expense => expense.Category" />
-    <PropertyColumn Property="expense => expense.Transaction" />
+<QuickGrid Class="table" Items="context.Expenses.Include(x => x.TransCategory).Include(x => x.Payment).OrderBy(b => b.Id).Skip((CurrentPage - 1) * PageSize).Take(PageSize)">
+    <PropertyColumn Property="expense => expense.Title" Title="Назва"/>
+    <PropertyColumn Property="expense => expense.Comments" Title="Коментар"/>
+    <PropertyColumn Property="expense => expense.Amount" Title="Сума"/>
+    <PropertyColumn Property="expense => expense.Time" Title="Дата і час"/>
+    <PropertyColumn Property="expense => expense.Payment!.Name" Title="Тип оплати" />
+    <PropertyColumn Property="expense => expense.TransCategory!.Name" Title="Категорія"/>
+    <PropertyColumn Property="expense => expense.Transaction" Title="Тип транзакції" />
 
     <TemplateColumn Context="expense">
-        <a href="@($"expenses/edit?id={expense.Id}")">Edit</a> |
-        <a href="@($"expenses/details?id={expense.Id}")">Details</a> |
-        <a href="@($"expenses/delete?id={expense.Id}")">Delete</a>
+        <a href="@($"expenses/edit?id={expense.Id}")">Змінити</a> |
+        <a href="@($"expenses/details?id={expense.Id}")">Деталі</a> |
+        <a href="@($"expenses/delete?id={expense.Id}")">Видалити</a>
     </TemplateColumn>
 </QuickGrid>
 <nav>

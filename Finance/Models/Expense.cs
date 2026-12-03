@@ -13,7 +13,6 @@ namespace Finance.Models
         public string? Comments { get; set; }
 
         [Required(ErrorMessage = "Зазначте суму операції")]
-        [Range(0,10000000,ErrorMessage ="Зазначте суму витрати в діапазоні від 0 до 10000000")]
         public decimal Amount { get; set; }
         [DisplayFormat(DataFormatString = "{0:dd.MM.YYYY THH:mm}",ApplyFormatInEditMode=true)]
         [Required(ErrorMessage = "Зазначте дату операції")]

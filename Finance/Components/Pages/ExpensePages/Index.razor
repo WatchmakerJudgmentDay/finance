@@ -29,8 +29,7 @@
   <div class="col">
     <select name="sort" class="form-select">
       <option value="">За назвою</option>
-      <option value="amount" selected="@(Sort == "amountS")">За сумою(від меншого)</option>
-      <option value="amount" selected="@(Sort == "amountB")">За сумою(від більшого)</option>
+      <option value="amount" selected="@(Sort == "amount")">За сумою</option>
       <option value="date" selected="@(Sort == "date")">За датою</option>
     </select>
   </div>
@@ -41,7 +40,9 @@
 <QuickGrid Class="table" Items="@expenses.Skip((CurrentPage - 1) * PageSize).Take(PageSize).AsQueryable()" >
     <PropertyColumn Property="expense => expense.Title" Title="Назва"/>
     <PropertyColumn Property="expense => expense.Comments" Title="Коментар"/>
-    <PropertyColumn Property="expense => expense.Amount" Title="Сума"/>
+    <TemplateColumn Title="Сума" Context="expense">
+        <span class="@(expense.Amount < 0 ? "text-danger" : "text-success")">@expense.Amount</span>
+</TemplateColumn>
     <PropertyColumn Property="expense => expense.Time" Title="Дата і час"/>
     <PropertyColumn Property="expense => expense.Payment!.Name" Title="Тип оплати" />
     <PropertyColumn Property="expense => expense.TransCategory!.Name" Title="Категорія"/>
@@ -87,9 +88,8 @@
         q = q.Where(x => x.CategoryId == id);
     q = Sort switch
     {
-        "amountB" => q.OrderByDescending(x => x.Amount),
+        "amount" => q.OrderByDescending(x => x.Amount),
         "date"  => q.OrderByDescending(x => x.Time),
-        "amountS"  => q.OrderBy(x => x.Amount),
         _       => q.OrderBy(x => x.Title)
     };
     return await q.ToListAsync();

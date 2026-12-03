@@ -8,7 +8,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
+//builder.Services.AddDbContextFactory<FinanceContext>(o => o.UseSqlite("Data Source=finance.db"));
 builder.Services.AddDbContextFactory<FinanceContext>(o => o.UseSqlite("Data Source=finance.db"));
+    // .LogTo(Console.WriteLine, LogLevel.Information));
 builder.Services.AddQuickGridEntityFrameworkAdapter();
 
 

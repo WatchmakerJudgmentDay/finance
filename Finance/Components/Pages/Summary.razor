@@ -1,0 +1,81 @@
+﻿@page "/summary"
+@using Microsoft.EntityFrameworkCore
+@using Finance.Data
+@using Finance.Services
+@inject IDbContextFactory<FinanceContext> DbFactory
+
+<PageTitle>Зведення</PageTitle>
+<h1>Зведення</h1>
+@if (total.Count == 0)
+{
+    <div class="alert alert-info">
+        Записів ще немає, тому підсумовувати нема чого
+        <a href="/expenses/create">Додайте перший запис</a>
+    </div>
+}
+else
+{
+    <h2>За категоріями</h2>
+    <table class="table">
+        <thead><tr><th>Категорія</th><th>Кількість</th><th>Сума</th></tr></thead>
+        <tbody>
+        @foreach (var r in byCategory)
+        {
+            <tr><td>@r.Name</td><td>@r.Count</td><td class="@(r.Total < 0 ? "text-danger" : "text-success")">@r.Total</td></tr>
+        }
+        </tbody>
+    </table>
+    <h2>За періодами</h2>
+    <table class="table">
+        <thead><tr><th>Період</th><th>Кількість</th><th>Сума</th></tr></thead>
+        <tbody>
+        @foreach (var r in byMonth)
+        {
+            <tr><td>@r.Name</td><td>@r.Count</td><td class="@(r.Total < 0 ? "text-danger" : "text-success")">@r.Total</td></tr>
+        }
+        </tbody>
+    </table>
+    <h2>За типом оплати</h2>
+    <table class="table">
+        <thead><tr><th>Тип</th><th>Кількість</th><th>Сума</th></tr></thead>
+        <tbody>
+        @foreach (var r in byPayment)
+        {
+            <tr><td>@r.Name</td><td>@r.Count</td><td class="@(r.Total < 0 ? "text-danger" : "text-success")">@r.Total</td></tr>
+        }
+        </tbody>
+    </table>
+    <h2>За типом транзакції</h2>
+    <table class="table">
+        <thead><tr><th>Тип</th><th>Кількість</th><th>Сума</th></tr></thead>
+        <tbody>
+        @foreach (var r in byTransaction)
+        {
+            <tr><td>@r.Name</td><td>@r.Count</td><td class="@(r.Total < 0 ? "text-danger" : "text-success")">@r.Total</td></tr>
+        }
+        </tbody>
+        <tfoot>
+            <tr class="table-secondary fw-bold">
+                <td>@total.Name</td><td>@total.Count</td><td class="@(total.Total < 0 ? "text-danger" : "text-success")">@total.Total</td>
+            </tr>
+        </tfoot>
+    </table>
+
+}
+
+@code {
+    private List<SummaryRow> byCategory = new();
+    private List<SummaryRow> byPayment = new();
+    private List<SummaryRow> byMonth = new();
+    private List<SummaryRow> byTransaction = new();
+    private SummaryRow total = new("Усього", 0, 0m);
+    protected override async Task OnInitializedAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        byCategory = await SummaryCalculator.ByCategoryAsync(db.Expenses);
+        byPayment = await SummaryCalculator.ByPaymentAsync(db.Expenses);
+        byTransaction = await SummaryCalculator.ByTransactionAsync(db.Expenses);
+        byMonth  = await SummaryCalculator.ByMonthAsync(db.Expenses);
+        total    = await SummaryCalculator.TotalAsync(db.Expenses);
+    }
+}

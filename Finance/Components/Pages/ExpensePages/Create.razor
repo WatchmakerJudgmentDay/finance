@@ -92,6 +92,14 @@
                 return;
             }
             using var context = DbFactory.CreateDbContext();
+            if (Expense.Amount < 0)
+            {
+                Expense.Transaction = Transaction.Витрати;
+            }
+            if (Expense.Transaction == Transaction.Витрати && Expense.Amount > 0)
+            {
+                Expense.Amount *= -1;
+            }
             context.Expenses.Add(Expense);
             Expense.TitleSearch = Expense.Title.ToLowerInvariant();
             await context.SaveChangesAsync();

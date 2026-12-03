@@ -44,6 +44,10 @@ namespace Finance.Migrations
                         .HasMaxLength(32)
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("TitleSearch")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("Transaction")
                         .HasColumnType("INTEGER");
 

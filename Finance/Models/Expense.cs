@@ -24,6 +24,6 @@ namespace Finance.Models
         public TransactionCategory? TransCategory { get; set; }
         [Required(ErrorMessage = "Зазначте тип здійсненої операції (витрати/надходження)")]
         public Transaction Transaction { get; set; }
-
+        public string TitleSearch { get; set; } = "";
     }
 }

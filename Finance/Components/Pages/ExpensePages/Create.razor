@@ -93,6 +93,7 @@
             }
             using var context = DbFactory.CreateDbContext();
             context.Expenses.Add(Expense);
+            Expense.TitleSearch = Expense.Title.ToLowerInvariant();
             await context.SaveChangesAsync();
             NavigationManager.NavigateTo("/expenses");
         }

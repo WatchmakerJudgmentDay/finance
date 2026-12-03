@@ -111,13 +111,13 @@ else
                 error = "Дата операції не може бути записана до її проведення";
                 return;
             }
-            await context.SaveChangesAsync();
         }
         catch (DbUpdateException ex) when (ex.InnerException is SqliteException { SqliteExtendedErrorCode: 2067 })
         {
             error = "Фінансова операція вже записана";
             return;
         }
+        Expense.TitleSearch = Expense.Title.ToLowerInvariant();
             await context.SaveChangesAsync();
         }
         catch (DbUpdateConcurrencyException)

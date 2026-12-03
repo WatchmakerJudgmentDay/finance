@@ -21,7 +21,8 @@ classDiagram
         +string Name
     }
    TransactionCategory "1" --> "*" Expense
-
+```
+```mermaid
 classDiagram
     class Expense {
         +int Id

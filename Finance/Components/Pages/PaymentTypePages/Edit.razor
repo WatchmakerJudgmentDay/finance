@@ -4,15 +4,14 @@
 @inject IDbContextFactory<Finance.Data.FinanceContext> DbFactory
 @inject NavigationManager NavigationManager
 
-<PageTitle>Edit</PageTitle>
+<PageTitle>Змінити тип оплати</PageTitle>
 
-<h1>Edit</h1>
+<h1>Змінити тип оплати</h1>
 
-<h2>PaymentType</h2>
 <hr />
 @if (PaymentType is null)
 {
-    <p><em>Loading...</em></p>
+    <p><em>Завантаження...</em></p>
 }
 else
 {
@@ -24,18 +23,18 @@ else
                 <input type="hidden" name="PaymentType.Id" value="@PaymentType.Id" />
                 <div class="mb-3">
                 <span class="text-danger">*</span>
-                    <label for="name" class="form-label">Name:</label>
+                    <label for="name" class="form-label">Назва:</label>
                     <InputText id="name" @bind-Value="PaymentType.Name" class="form-control" aria-required="true"/>
                     <ValidationMessage For="() => PaymentType.Name" class="text-danger" />
                 </div>
-                <button type="submit" class="btn btn-primary">Save</button>
+                <button type="submit" class="btn btn-primary">Зберегти</button>
             </EditForm>
         </div>
     </div>
 }
 
 <div>
-    <a href="/paymenttypes">Back to List</a>
+    <a href="/paymenttypes">Назад до списку</a>
 </div>
 
 @code {
@@ -79,7 +78,7 @@ else
             }
         }
 
-        NavigationManager.NavigateTo("/paymenttypes");
+        NavigationManager.NavigateTo("/paymenttypes?saved=true");
     }
 
     private bool PaymentTypeExists(int id)

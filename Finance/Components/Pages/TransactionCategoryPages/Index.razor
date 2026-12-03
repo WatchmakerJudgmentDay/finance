@@ -6,25 +6,40 @@
 @implements IAsyncDisposable
 @inject IDbContextFactory<Finance.Data.FinanceContext> DbFactory
 
-<PageTitle>Index</PageTitle>
+<PageTitle>Категоріх оплати</PageTitle>
 
-<h1>Index</h1>
+<h1>Категорії оплати</h1>
 
 <p>
-    <a href="transactioncategories/create">Create New</a>
+    <a href="transactioncategories/create">Додати категорію</a>
 </p>
+@if (Saved)
+{
+    <div class="alert alert-success">Категорію збережено</div>
+}
+@if (!context.Categories.Any())
+{
+    <div class="alert alert-info">
+        Категорій ще немає.
+        <a href="/transactioncategories/create">Додайте першу категорію</a>.
+    </div>
+}
+else
+{
+<div class="table-responsive">
+    <QuickGrid Class="table" Items="context.Categories">
+        <PropertyColumn Property="transactioncategory => transactioncategory.Name" />
 
-<QuickGrid Class="table" Items="context.Categories">
-    <PropertyColumn Property="transactioncategory => transactioncategory.Name" />
-
-    <TemplateColumn Context="transactioncategory">
-        <a href="@($"transactioncategories/edit?id={transactioncategory.Id}")">Edit</a> |
-        <a href="@($"transactioncategories/details?id={transactioncategory.Id}")">Details</a> |
-        <a href="@($"transactioncategories/delete?id={transactioncategory.Id}")">Delete</a>
-    </TemplateColumn>
-</QuickGrid>
-
+        <TemplateColumn Context="transactioncategory">
+            <a href="@($"transactioncategories/edit?id={transactioncategory.Id}")">Змінити</a> |
+            <a href="@($"transactioncategories/details?id={transactioncategory.Id}")">Потробиці</a> |
+            <a href="@($"transactioncategories/delete?id={transactioncategory.Id}")">Видалити</a>
+        </TemplateColumn>
+    </QuickGrid> </div>
+}
 @code {
+    [SupplyParameterFromQuery(Name = "saved")]
+    public bool Saved { get; set; }
     private FinanceContext context = default!;
 
     protected override void OnInitialized()

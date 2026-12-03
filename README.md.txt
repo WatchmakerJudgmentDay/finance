@@ -35,3 +35,6 @@ classDiagram
     }
    PaymentType "1" --> "*" Expense
 ```
+![Перелік записів](docs/expenses.png)
+![Перелік категорій](docs/categories.png)
+![Перелік типів оплати](docs/payments.png)

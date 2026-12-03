@@ -4,15 +4,14 @@
 @inject IDbContextFactory<Finance.Data.FinanceContext> DbFactory
 @inject NavigationManager NavigationManager
 
-<PageTitle>Edit</PageTitle>
+<PageTitle>Змінити категорію оплати</PageTitle>
 
-<h1>Edit</h1>
+<h1>Змінити категорію оплати</h1>
 
-<h2>TransactionCategory</h2>
 <hr />
 @if (TransactionCategory is null)
 {
-    <p><em>Loading...</em></p>
+    <p><em>Завантаження...</em></p>
 }
 else
 {
@@ -24,18 +23,18 @@ else
                 <input type="hidden" name="TransactionCategory.Id" value="@TransactionCategory.Id" />
                 <div class="mb-3">
                 <span class="text-danger">*</span>
-                    <label for="name" class="form-label">Name:</label>
+                    <label for="name" class="form-label">Назва категорії:</label>
                     <InputText id="name" @bind-Value="TransactionCategory.Name" class="form-control" aria-required="true"/>
                     <ValidationMessage For="() => TransactionCategory.Name" class="text-danger" />
                 </div>
-                <button type="submit" class="btn btn-primary">Save</button>
+                <button type="submit" class="btn btn-primary">Зберегти</button>
             </EditForm>
         </div>
     </div>
 }
 
 <div>
-    <a href="/transactioncategories">Back to List</a>
+    <a href="/transactioncategories">Назад до списку</a>
 </div>
 
 @code {
@@ -79,7 +78,7 @@ else
             }
         }
 
-        NavigationManager.NavigateTo("/transactioncategories");
+        NavigationManager.NavigateTo("/transactioncategories?saved=true");
     }
 
     private bool TransactionCategoryExists(int id)

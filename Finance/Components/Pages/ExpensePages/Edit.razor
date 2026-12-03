@@ -6,15 +6,14 @@
 @inject IDbContextFactory<Finance.Data.FinanceContext> DbFactory
 @inject NavigationManager NavigationManager
 
-<PageTitle>Edit</PageTitle>
+<PageTitle>Змінити запис</PageTitle>
 
-<h1>Edit</h1>
+<h1>Змінити запис</h1>
 
-<h2>Expense</h2>
 <hr />
 @if (Expense is null)
 {
-    <p><em>Loading...</em></p>
+    <p><em>Завантаження...</em></p>
 }
 else
 {
@@ -68,7 +67,7 @@ else
 }
 
 <div>
-    <a href="/expenses">Back to List</a>
+    <a href="/expenses">Назад до списку</a>
 </div>
 
 @code {
@@ -140,7 +139,7 @@ else
             }
         }
 
-        NavigationManager.NavigateTo("/expenses");
+        NavigationManager.NavigateTo("/expenses?saved=true");
     }
 
     private bool ExpenseExists(int id)

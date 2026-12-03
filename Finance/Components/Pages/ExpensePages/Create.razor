@@ -6,11 +6,9 @@
 @inject IDbContextFactory<Finance.Data.FinanceContext> DbFactory
 @inject NavigationManager NavigationManager
 
-<PageTitle>Create</PageTitle>
+<PageTitle>Створення нового запису</PageTitle>
 
-<h1>Create</h1>
-
-<h2>Expense</h2>
+<h1>Створення нового запису</h1>
 <hr />
 <div class="row">
     <div class="col-md-4">
@@ -58,13 +56,13 @@
                 <InputSelect id="transaction" @bind-Value="Expense.Transaction" class="form-control" >@foreach (var trans in @Enum.GetValues<Transaction>()){<option value="@trans">@trans</option>}</InputSelect> 
                 <ValidationMessage For="() => Expense.Transaction" class="text-danger" /> 
             </div>        
-            <button type="submit" class="btn btn-primary">Create</button>
+            <button type="submit" class="btn btn-primary">Створити</button>
         </EditForm>
     </div>
 </div>
 
 <div>
-    <a href="/expenses">Back to List</a>
+    <a href="/expenses">Назад до списку</a>
 </div>
 
     @code {
@@ -103,7 +101,7 @@
             context.Expenses.Add(Expense);
             Expense.TitleSearch = Expense.Title.ToLowerInvariant();
             await context.SaveChangesAsync();
-            NavigationManager.NavigateTo("/expenses");
+            NavigationManager.NavigateTo("/expenses?saved=true");
         }
         catch (DbUpdateException ex) when (ex.InnerException is SqliteException { SqliteExtendedErrorCode: 2067 })
         {

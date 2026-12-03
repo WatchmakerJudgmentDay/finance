@@ -4,12 +4,11 @@
 @inject IDbContextFactory<Finance.Data.FinanceContext> DbFactory
 @inject NavigationManager NavigationManager
 
-<PageTitle>Details</PageTitle>
+<PageTitle>Потробиці категорії</PageTitle>
 
-<h1>Details</h1>
+<h1>Подробиці категорії</h1>
 
 <div>
-    <h2>TransactionCategory</h2>
     <hr />
     @if (transactioncategory is null)
     {
@@ -17,12 +16,12 @@
     }
     else {
         <dl class="row">
-            <dt class="col-sm-2">Name</dt>
+            <dt class="col-sm-2">Назва категорії:</dt>
             <dd class="col-sm-10">@transactioncategory.Name</dd>
         </dl>
         <div>
-            <a href="@($"/transactioncategories/edit?id={transactioncategory.Id}")">Edit</a> |
-            <a href="@($"/transactioncategories")">Back to List</a>
+            <a href="@($"/transactioncategories/edit?id={transactioncategory.Id}")">Змінити</a> |
+            <a href="@($"/transactioncategories")">Назад до списку</a>
         </div>
     }
 </div>

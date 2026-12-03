@@ -4,21 +4,20 @@
 @inject IDbContextFactory<Finance.Data.FinanceContext> DbFactory
 @inject NavigationManager NavigationManager
 
-<PageTitle>Delete</PageTitle>
+<PageTitle>Видалення запису</PageTitle>
 
-<h1>Delete</h1>
+<h1>Видалення запису</h1>
 <div>
-    <h2>Expense</h2>
     <hr />
     @if (expense is null)
     {
-        <p><em>Loading...</em></p>
+        <p><em>Завантаження...</em></p>
     }
     else {
          <ExpenseCard Expense = "expense"  Caption="Перевірте, що видаляєте" ShowDetails="false"/>
         <EditForm method="post" Model="expense" OnValidSubmit="DeleteExpense" FormName="delete" Enhance>
-            <button type="submit" class="btn btn-danger" disabled="@(expense is null)">Delete</button> |
-            <a href="/expenses">Back to List</a>
+            <button type="submit" class="btn btn-danger" disabled="@(expense is null)">Видалити</button> |
+            <a href="/expenses">Назад до списку</a>
         </EditForm>
     }
 </div>

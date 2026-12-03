@@ -37,23 +37,38 @@
     <button type="submit" class="btn btn-primary">Шукати</button>
   </div>
 </form>
-<QuickGrid Class="table" Items="@expenses.Skip((CurrentPage - 1) * PageSize).Take(PageSize).AsQueryable()" >
-    <PropertyColumn Property="expense => expense.Title" Title="Назва"/>
-    <PropertyColumn Property="expense => expense.Comments" Title="Коментар"/>
-    <TemplateColumn Title="Сума" Context="expense">
-        <span class="@(expense.Amount < 0 ? "text-danger" : "text-success")">@expense.Amount</span>
-</TemplateColumn>
-    <PropertyColumn Property="expense => expense.Time" Title="Дата і час"/>
-    <PropertyColumn Property="expense => expense.Payment!.Name" Title="Тип оплати" />
-    <PropertyColumn Property="expense => expense.TransCategory!.Name" Title="Категорія"/>
-    <PropertyColumn Property="expense => expense.Transaction" Title="Тип транзакції" />
+ @if (Saved)
+    {
+        <div class="alert alert-success">Запис збережено</div>
+    }
+@if (!expenses.Any())
+{
+    <div class="alert alert-info">
+        Записів ще немає.
+        <a href="/expenses/create">Додайте перший запис</a>.
+    </div>
+}
+else
+{
+<div class="table-responsive">
+    <QuickGrid Class="table" Items="@expenses.Skip((CurrentPage - 1) * PageSize).Take(PageSize).AsQueryable()" >
+        <PropertyColumn Property="expense => expense.Title" Title="Назва"/>
+        <PropertyColumn Property="expense => expense.Comments" Title="Коментар"/>
+        <TemplateColumn Title="Сума" Context="expense">
+            <span class="@(expense.Amount < 0 ? "text-danger" : "text-success")">@expense.Amount</span>
+        </TemplateColumn>
+        <PropertyColumn Property="expense => expense.Time" Title="Дата і час"/>
+        <PropertyColumn Property="expense => expense.Payment!.Name" Title="Тип оплати" />
+        <PropertyColumn Property="expense => expense.TransCategory!.Name" Title="Категорія"/>
+        <PropertyColumn Property="expense => expense.Transaction" Title="Тип транзакції" />
 
-    <TemplateColumn Context="expense">
-        <a href="@($"expenses/edit?id={expense.Id}")">Змінити</a> |
-        <a href="@($"expenses/details?id={expense.Id}")">Деталі</a> |
-        <a href="@($"expenses/delete?id={expense.Id}")">Видалити</a>
-    </TemplateColumn>
-</QuickGrid>
+        <TemplateColumn Context="expense">
+            <a href="@($"expenses/edit?id={expense.Id}")">Змінити</a> |
+            <a href="@($"expenses/details?id={expense.Id}")">Деталі</a> |
+            <a href="@($"expenses/delete?id={expense.Id}")">Видалити</a>
+        </TemplateColumn>
+    </QuickGrid> </div>
+}
 <nav>
     @if (CurrentPage > 1){ <a class="btn btn-outline-secondary" href="@($"expenses?page={CurrentPage - 1}&search={Search}&categoryId={CategoryId}&sort={Sort}")")">Назад</a> }
 <span class="mx-2">Сторінка @CurrentPage</span>
@@ -67,6 +82,9 @@
 //    {
  //       context = DbFactory.CreateDbContext();
  //   }
+ [SupplyParameterFromQuery(Name = "saved")]
+    public bool Saved { get; set; }
+    
  private List<TransactionCategory> categories = new();
     private const int PageSize = 10;
     [SupplyParameterFromQuery] public int? Page { get; set; }
@@ -96,6 +114,7 @@
 }
     private List<Expense> expenses = new();
      protected override async Task OnInitializedAsync(){
+        
         expenses = await LoadAsync();
         await using var db = await DbFactory.CreateDbContextAsync();
         categories = await db.Categories.OrderBy(a => a.Name).ToListAsync();

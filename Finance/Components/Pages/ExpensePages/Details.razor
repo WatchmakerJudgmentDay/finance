@@ -4,12 +4,10 @@
 @inject IDbContextFactory<Finance.Data.FinanceContext> DbFactory
 @inject NavigationManager NavigationManager
 
-<PageTitle>Details</PageTitle>
+<PageTitle>Подробиці запису</PageTitle>
 
-<h1>Details</h1>
 
 <div>
-    <h2>Expense</h2>
     <hr />
     @if (expense is null)
     {
@@ -18,8 +16,8 @@
     else {
         <ExpenseCard Expense = "expense"  Caption="Подробиці запису"/>
         <div>
-            <a href="@($"/expenses/edit?id={expense.Id}")">Edit</a> |
-            <a href="@($"/expenses")">Back to List</a>
+            <a href="@($"/expenses/edit?id={expense.Id}")">Змінити</a> |
+            <a href="@($"/expenses")">Назад до списку</a>
         </div>
     }
 </div>

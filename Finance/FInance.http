@@ -1,0 +1,10 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+@host = http://localhost:5105
+### Перелік записів
+GET {{host}}/api/expenses
+### Один запис
+GET {{host}}/api/expenses/1
+### Неіснуючий запис
+GET {{host}}/api/expenses/99999
+### Зведення
+GET {{host}}/api/summary

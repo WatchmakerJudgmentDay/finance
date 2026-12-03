@@ -38,3 +38,9 @@ classDiagram
 ![Перелік записів](docs/expenses.png)
 ![Перелік категорій](docs/categories.png)
 ![Перелік типів оплати](docs/payments.png)
+
+Перелік кінцевих точок:
+	Усі записи - "http://localhost:5105/api/expenses" -повертає перелік записів у форматі JSON
+	Запис під номером int -"http://localhost:5105/api/expenses/int" - повертає окремий запис у форматі JSON
+	Зведення - "http://localhost:5105/api/summary/" -повертає зведення у форматі JSON
+Адреса сторінки перегляду опису -  "http://localhost:5105/scalar"

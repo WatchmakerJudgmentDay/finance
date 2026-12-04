@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Finance.Tests/Finance.Tests.csproj" />
+  <Project Path="Finance/Finance.csproj" />
+</Solution>

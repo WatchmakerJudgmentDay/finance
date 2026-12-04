@@ -1,6 +1,7 @@
 @page "/expenses/delete"
 @using Microsoft.EntityFrameworkCore
 @using Finance.Models
+@inject ILogger<Delete> Logger
 @inject IDbContextFactory<Finance.Data.FinanceContext> DbFactory
 @inject NavigationManager NavigationManager
 
@@ -11,7 +12,10 @@
     <hr />
     @if (expense is null)
     {
-        <p><em>Завантаження...</em></p>
+         <div class="alert alert-warning">
+        Запис не знайдено – можливо, його видалено.
+        <a href="/expenses">До переліку</a>.
+    </div>
     }
     else {
          <ExpenseCard Expense = "expense"  Caption="Перевірте, що видаляєте" ShowDetails="false"/>
@@ -33,10 +37,6 @@
         using var context = DbFactory.CreateDbContext();
         expense = await context.Expenses.FirstOrDefaultAsync(m => m.Id == Id);
 
-        if (expense is null)
-        {
-            NavigationManager.NotFound();
-        }
     }
 
     private async Task DeleteExpense()
@@ -44,6 +44,7 @@
         using var context = DbFactory.CreateDbContext();
         context.Expenses.Remove(expense!);
         await context.SaveChangesAsync();
-        NavigationManager.NavigateTo("/expenses");
+Logger.LogInformation("Видалено запис {Id}", expense.Id);
+        NavigationManager.NavigateTo("/expenses?deleted=true");
     }
 }

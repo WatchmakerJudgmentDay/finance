@@ -13,7 +13,7 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
 //builder.Services.AddDbContextFactory<FinanceContext>(o => o.UseSqlite("Data Source=finance.db"));
-builder.Services.AddDbContextFactory<FinanceContext>(o => o.UseSqlite("Data Source=finance.db"));
+builder.Services.AddDbContextFactory<FinanceContext>(o => o.UseSqlite(builder.Configuration.GetConnectionString("Default")));
     // .LogTo(Console.WriteLine, LogLevel.Information));
 builder.Services.AddQuickGridEntityFrameworkAdapter();
 
@@ -27,6 +27,13 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
     app.MapScalarApiReference();
+}
+
+var factory = app.Services
+    .GetRequiredService<IDbContextFactory<FinanceContext>>();
+await using (var db = await factory.CreateDbContextAsync())
+{
+    await db.Database.MigrateAsync();
 }
 
 var api = app.MapGroup("/api");

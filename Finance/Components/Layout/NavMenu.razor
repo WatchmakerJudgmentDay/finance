@@ -1,6 +1,7 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
+﻿@inject IConfiguration Config
+<div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
-        <a class="navbar-brand" href="">Finance</a>
+        <a class="navbar-brand" href="">@Config["Finance:Title"]</a>
     </div>
 </div>
 
@@ -9,13 +10,12 @@
 <div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
     <nav class="nav flex-column">
         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
-            </NavLink>
+            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">Про проект</NavLink>
         </div>
         
         <div class="nav-item px-3">
             <NavLink class="nav-link" href="expenses">Операції</NavLink>
+            
         </div>
         <div class="nav-item px-3">
             <NavLink class="nav-link" href="transactioncategories">Категорії</NavLink>

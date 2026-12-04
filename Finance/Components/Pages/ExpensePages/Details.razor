@@ -11,13 +11,16 @@
     <hr />
     @if (expense is null)
     {
-        <p><em>Loading...</em></p>
+        <div class="alert alert-warning">
+        Запис не знайдено – можливо, його видалено.
+        <a class="btn btn-outline-secondary" href="/expenses">До переліку</a>.
+    </div>
     }
     else {
         <ExpenseCard Expense = "expense"  Caption="Подробиці запису"/>
         <div>
-            <a href="@($"/expenses/edit?id={expense.Id}")">Змінити</a> |
-            <a href="@($"/expenses")">Назад до списку</a>
+            <a class="btn btn-outline-success btn-sm border-3" href="@($"/expenses/edit?id={expense.Id}")">Змінити</a> |
+            <a class="btn btn-outline-secondary" href="@($"/expenses")">Назад до списку</a>
         </div>
     }
 </div>
@@ -32,10 +35,5 @@
     {
         using var context = DbFactory.CreateDbContext();
         expense = await context.Expenses.FirstOrDefaultAsync(m => m.Id == Id);
-
-        if (expense is null)
-        {
-            NavigationManager.NotFound();
-        }
     }
 }

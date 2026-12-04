@@ -3,6 +3,7 @@
 @using Microsoft.Data.Sqlite
 @using Finance.Models
 @using Finance.Data
+@inject ILogger<Edit> Logger
 @inject IDbContextFactory<Finance.Data.FinanceContext> DbFactory
 @inject NavigationManager NavigationManager
 
@@ -13,7 +14,10 @@
 <hr />
 @if (Expense is null)
 {
-    <p><em>Завантаження...</em></p>
+    <div class="alert alert-warning">
+        Запис не знайдено – можливо, його видалено.
+        <a href="/expenses">До переліку</a>.
+    </div>
 }
 else
 {
@@ -60,14 +64,14 @@ else
                     <InputSelect id="transaction" @bind-Value="Expense.Transaction" class="form-control">@foreach (var trans in @Enum.GetValues<Transaction>()){<option value="@trans">@trans</option>}</InputSelect>
                     <ValidationMessage For="() => Expense.Transaction" class="text-danger" />
                 </div>
-                <button type="submit" class="btn btn-primary">Зберегти</button>
+                <button type="submit" class="btn btn-outline-success">Зберегти</button>
             </EditForm>
         </div>
     </div>
 }
 
 <div>
-    <a href="/expenses">Назад до списку</a>
+    <a class="btn btn-outline-secondary" href="/expenses">Назад до списку</a>
 </div>
 
 @code {
@@ -89,10 +93,6 @@ else
         using var context = DbFactory.CreateDbContext();
         Expense ??= await context.Expenses.FirstOrDefaultAsync(m => m.Id == Id);
 
-        if (Expense is null)
-        {
-            NavigationManager.NotFound();
-        }
     }
 
     // To protect from overposting attacks, enable the specific properties you want to bind to.
@@ -126,6 +126,7 @@ else
             }
         Expense.TitleSearch = Expense.Title.ToLowerInvariant();
             await context.SaveChangesAsync();
+Logger.LogInformation("Змінено запис {Id}", Expense.Id);
         }
         catch (DbUpdateConcurrencyException)
         {

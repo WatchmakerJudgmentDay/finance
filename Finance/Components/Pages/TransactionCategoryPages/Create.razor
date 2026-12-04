@@ -1,5 +1,6 @@
 @page "/transactioncategories/create"
 @using Microsoft.EntityFrameworkCore
+@inject ILogger<Create> Logger
 @using Finance.Models
 @inject IDbContextFactory<Finance.Data.FinanceContext> DbFactory
 @inject NavigationManager NavigationManager
@@ -19,14 +20,19 @@
                 <label for="name" class="form-label">Назва категорії:</label> 
                 <InputText id="name" @bind-Value="TransactionCategory.Name" class="form-control" aria-required="true"/> 
                 <ValidationMessage For="() => TransactionCategory.Name" class="text-danger" /> 
-            </div>        
-            <button type="submit" class="btn btn-primary">Додати</button>
+            </div>  
+             <div class="mb-3">
+                <label for="comment" class="form-label">Опис:</label> 
+                <InputText id="comment" @bind-Value="TransactionCategory.Comment" class="form-control" aria-required="true"/> 
+                <ValidationMessage For="() => TransactionCategory.Comment" class="text-danger" /> 
+            </div>  
+            <button type="submit" class="btn btn-outline-success">Додати</button>
         </EditForm>
     </div>
 </div>
 
 <div>
-    <a href="/transactioncategories">Назад до списку</a>
+    <a class="btn btn-outline-secondary" href="/transactioncategories">Назад до списку</a>
 </div>
 
 @code {
@@ -41,6 +47,7 @@
         using var context = DbFactory.CreateDbContext();
         context.Categories.Add(TransactionCategory);
         await context.SaveChangesAsync();
+Logger.LogInformation("Створено категорію {Id}", TransactionCategory.Id);
         NavigationManager.NavigateTo("/transactioncategories?saved=true");
     }
 }

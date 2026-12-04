@@ -9,37 +9,53 @@
 <PageTitle>Типи оплати</PageTitle>
 <h1>Типи оплати</h1>
 <p>
-    <a href="paymenttypes/create">Додати тип оплати</a>
+    <a class="btn btn-outline-secondary"  href="paymenttypes/create">Додати тип оплати</a>
 </p>
 @if (Saved)
 {
     <div class="alert alert-success">Тип оплати збережено</div>
 }
+@if (Deleted)
+{
+    <div class="alert alert-success">Тип оплати видалено</div>
+}
 @if (!context.Payments.Any())
 {
     <div class="alert alert-info">
         Типів оплати ще немає.
-        <a href="/paymenttypes/create">Додайте перший тип оплати</a>.
+        <a "btn btn-outline-secondary" href="/paymenttypes/create">Додайте перший тип оплати</a>.
     </div>
 }
 else
 {
 <div class="table-responsive">
-    <QuickGrid Class="table" Items="context.Payments">
+    <QuickGrid Class="table" Items="context.Payments.Skip((CurrentPage - 1) * PageSize).Take(PageSize).AsQueryable()">
         <PropertyColumn Property="paymenttype => paymenttype.Name" Title = "Назва" />
-
+        <PropertyColumn Property="paymenttype => paymenttype.Comment" Title = "Опис" />
         <TemplateColumn Context="paymenttype">
-            <a href="@($"paymenttypes/edit?id={paymenttype.Id}")">Змінити</a> |
-            <a href="@($"paymenttypes/details?id={paymenttype.Id}")">Деталі</a> |
-            <a href="@($"paymenttypes/delete?id={paymenttype.Id}")">Видалити</a>
+            <div class="btn-group" role="group" aria-label="Basic example">
+                 <a href="@($"paymenttypes/edit?id={paymenttype.Id}")" class="btn btn-outline-success btn-sm border-3" role="button">Змінити</a> 
+                <a href="@($"paymenttypes/details?id={paymenttype.Id}")" class="btn btn-outline-dark btn-sm border-3" role="button">Деталі</a> 
+                <a href="@($"paymenttypes/delete?id={paymenttype.Id}")" class="btn btn-outline-danger btn-sm border-3" role="button">Видалити</a>
+            </div>
         </TemplateColumn>
     </QuickGrid> </div>
+
 }
+<nav>
+    @if (CurrentPage > 1){ <a class="btn btn-outline-secondary" href="@($"paymenttypes?page={CurrentPage - 1}")">Назад</a> }
+<span class="mx-2">Сторінка @CurrentPage</span>
+    @if (context.Payments.Count() > CurrentPage * PageSize) { <a class="btn btn-outline-secondary" href="@($"paymenttypes?page={CurrentPage + 1}")">Далі</a> }
+</nav>
 @code {
     [SupplyParameterFromQuery(Name = "saved")]
     public bool Saved { get; set; }
+[SupplyParameterFromQuery(Name = "deleted")]
+    public bool Deleted { get; set; }
     private FinanceContext context = default!;
-
+    private const int PageSize = 15;
+    [SupplyParameterFromQuery] public int? Page { get; set; }
+    private int CurrentPage => Page is > 0 ? Page.Value : 1;
     protected override void OnInitialized()
     {
         context = DbFactory.CreateDbContext();

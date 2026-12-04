@@ -11,37 +11,52 @@
 <h1>Категорії оплати</h1>
 
 <p>
-    <a href="transactioncategories/create">Додати категорію</a>
+    <a class="btn btn-outline-secondary" href="transactioncategories/create">Додати категорію</a>
 </p>
 @if (Saved)
 {
     <div class="alert alert-success">Категорію збережено</div>
 }
+@if (Deleted)
+{
+    <div class="alert alert-success">Категорію видалено</div>
+}
 @if (!context.Categories.Any())
 {
     <div class="alert alert-info">
         Категорій ще немає.
-        <a href="/transactioncategories/create">Додайте першу категорію</a>.
+        <a class="btn btn-outline-secondary" href="/transactioncategories/create">Додайте першу категорію</a>.
     </div>
 }
 else
 {
 <div class="table-responsive">
-    <QuickGrid Class="table" Items="context.Categories">
-        <PropertyColumn Property="transactioncategory => transactioncategory.Name" />
-
+    <QuickGrid Class="table" Items="context.Categories.Skip((CurrentPage - 1) * PageSize).Take(PageSize).AsQueryable()">
+        <PropertyColumn Property="transactioncategory => transactioncategory.Name" Title = "Назва" />
+         <PropertyColumn Property="transactioncategory => transactioncategory.Comment" Title = "Опис" />
         <TemplateColumn Context="transactioncategory">
-            <a href="@($"transactioncategories/edit?id={transactioncategory.Id}")">Змінити</a> |
-            <a href="@($"transactioncategories/details?id={transactioncategory.Id}")">Потробиці</a> |
-            <a href="@($"transactioncategories/delete?id={transactioncategory.Id}")">Видалити</a>
+             <div class="btn-group" role="group" aria-label="Basic example">
+                 <a href="@($"transactioncategories/edit?id={transactioncategory.Id}")" class="btn btn-outline-success btn-sm border-3" role="button">Змінити</a> 
+                <a href="@($"transactioncategories/details?id={transactioncategory.Id}")" class="btn btn-outline-dark btn-sm border-3" role="button">Деталі</a> 
+                <a href="@($"transactioncategories/delete?id={transactioncategory.Id}")" class="btn btn-outline-danger btn-sm border-3" role="button">Видалити</a>
+            </div>
         </TemplateColumn>
     </QuickGrid> </div>
 }
+<nav>
+    @if (CurrentPage > 1){ <a class="btn btn-outline-secondary" href="@($"transactioncategories?page={CurrentPage - 1}")">Назад</a> }
+<span class="mx-2">Сторінка @CurrentPage</span>
+    @if (context.Categories.Count() > CurrentPage * PageSize) { <a class="btn btn-outline-secondary" href="@($"transactioncategories?page={CurrentPage + 1}")">Далі</a> }
+</nav>
 @code {
     [SupplyParameterFromQuery(Name = "saved")]
     public bool Saved { get; set; }
+    [SupplyParameterFromQuery(Name = "deleted")]
+    public bool Deleted { get; set; }
     private FinanceContext context = default!;
-
+    private const int PageSize = 15;
+    [SupplyParameterFromQuery] public int? Page { get; set; }
+    private int CurrentPage => Page is > 0 ? Page.Value : 1;
     protected override void OnInitialized()
     {
         context = DbFactory.CreateDbContext();

@@ -4,13 +4,14 @@
 @using Finance.Models
 @using Finance.Data
 @inject IDbContextFactory<Finance.Data.FinanceContext> DbFactory
+@inject IConfiguration Config
 
 <PageTitle>Фінансові транзакції</PageTitle>
 
 <h1>Фінансові транзакції</h1>
 
 <p>
-    <a href="expenses/create">Створити запис</a>
+    <a class="btn btn-outline-secondary" href="expenses/create">Створити запис</a>
 </p>
 <form method="get" class="row g-2 mb-3">
   <div class="col">
@@ -41,11 +42,15 @@
     {
         <div class="alert alert-success">Запис збережено</div>
     }
+    @if (Deleted)
+    {
+        <div class="alert alert-success">Запис видалено</div>
+    }
 @if (!expenses.Any())
 {
     <div class="alert alert-info">
         Записів ще немає.
-        <a href="/expenses/create">Додайте перший запис</a>.
+        <a "btn btn-outline-secondary" href="/expenses/create">Додайте перший запис</a>.
     </div>
 }
 else
@@ -55,17 +60,19 @@ else
         <PropertyColumn Property="expense => expense.Title" Title="Назва"/>
         <PropertyColumn Property="expense => expense.Comments" Title="Коментар"/>
         <TemplateColumn Title="Сума" Context="expense">
-            <span class="@(expense.Amount < 0 ? "text-danger" : "text-success")">@expense.Amount</span>
-        </TemplateColumn>
+                <span class="@(expense.Amount < 0 ? "text-danger" : "text-success")">@($"{expense.Amount}₴")</span>
+            </TemplateColumn>
         <PropertyColumn Property="expense => expense.Time" Title="Дата і час"/>
         <PropertyColumn Property="expense => expense.Payment!.Name" Title="Тип оплати" />
         <PropertyColumn Property="expense => expense.TransCategory!.Name" Title="Категорія"/>
         <PropertyColumn Property="expense => expense.Transaction" Title="Тип транзакції" />
 
         <TemplateColumn Context="expense">
-            <a href="@($"expenses/edit?id={expense.Id}")">Змінити</a> |
-            <a href="@($"expenses/details?id={expense.Id}")">Деталі</a> |
-            <a href="@($"expenses/delete?id={expense.Id}")">Видалити</a>
+          <div class="btn-group" role="group" aria-label="Basic example">
+                 <a href="@($"expenses/edit?id={expense.Id}")" class="btn btn-outline-success btn-sm border-3" role="button">Змінити</a> 
+                <a href="@($"expenses/details?id={expense.Id}")" class="btn btn-outline-dark btn-sm border-3" role="button">Деталі</a> 
+                <a href="@($"expenses/delete?id={expense.Id}")" class="btn btn-outline-danger btn-sm border-3" role="button">Видалити</a>
+            </div>
         </TemplateColumn>
     </QuickGrid> </div>
 }
@@ -84,9 +91,11 @@ else
  //   }
  [SupplyParameterFromQuery(Name = "saved")]
     public bool Saved { get; set; }
+ [SupplyParameterFromQuery(Name = "deleted")]
+    public bool Deleted { get; set; }
     
  private List<TransactionCategory> categories = new();
-    private const int PageSize = 10;
+   private int PageSize => Config.GetValue<int>("Finance:PageSize");
     [SupplyParameterFromQuery] public int? Page { get; set; }
     private int CurrentPage => Page is > 0 ? Page.Value : 1;
 

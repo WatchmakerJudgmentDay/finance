@@ -22,7 +22,7 @@ else
         <tbody>
         @foreach (var r in byCategory)
         {
-            <tr><td>@r.Name</td><td>@r.Count</td><td class="@(r.Total < 0 ? "text-danger" : "text-success")">@r.Total</td></tr>
+            <tr><td>@r.Name</td><td>@r.Count</td><td class="@(r.Total < 0 ? "text-danger" : "text-success")">@($"{r.Total}₴")</td></tr>
         }
         </tbody>
     </table>
@@ -32,7 +32,7 @@ else
         <tbody>
         @foreach (var r in byMonth)
         {
-            <tr><td>@r.Name</td><td>@r.Count</td><td class="@(r.Total < 0 ? "text-danger" : "text-success")">@r.Total</td></tr>
+            <tr><td>@r.Name</td><td>@r.Count</td><td class="@(r.Total < 0 ? "text-danger" : "text-success")">@($"{r.Total}₴")</td></tr>
         }
         </tbody>
     </table>
@@ -42,7 +42,7 @@ else
         <tbody>
         @foreach (var r in byPayment)
         {
-            <tr><td>@r.Name</td><td>@r.Count</td><td class="@(r.Total < 0 ? "text-danger" : "text-success")">@r.Total</td></tr>
+            <tr><td>@r.Name</td><td>@r.Count</td><td class="@(r.Total < 0 ? "text-danger" : "text-success")">@($"{r.Total}₴")</td></tr>
         }
         </tbody>
     </table>
@@ -52,12 +52,12 @@ else
         <tbody>
         @foreach (var r in byTransaction)
         {
-            <tr><td>@r.Name</td><td>@r.Count</td><td class="@(r.Total < 0 ? "text-danger" : "text-success")">@r.Total</td></tr>
+            <tr><td>@r.Name</td><td>@r.Count</td><td class="@(r.Total < 0 ? "text-danger" : "text-success")">@($"{r.Total}₴")</td></tr>
         }
         </tbody>
         <tfoot>
             <tr class="table-secondary fw-bold">
-                <td>@total.Name</td><td>@total.Count</td><td class="@(total.Total < 0 ? "text-danger" : "text-success")">@total.Total</td>
+                <td>@total.Name</td><td>@total.Count</td><td class="@(total.Total < 0 ? "text-danger" : "text-success")">@($"{total.Total}₴")</td>
             </tr>
         </tfoot>
     </table>
